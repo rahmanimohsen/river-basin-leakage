@@ -111,26 +111,41 @@ def taxed_equilibrium(t_out, Qm=Q, bm=b):
     raise RuntimeError("active-set loop did not converge")
 
 
-def variational_equilibrium(Kv=K, Um=U):
+def variational_equilibrium(Kv=K, Um=U, Qm=Q, bm=b):
     """
     Variational (normalized) equilibrium: the GNE in which all firms face the same
     multiplier lambda_l at each station. It solves the KKT system
 
-        Q x + U^T lambda = b,   0 <= lambda  _|_  K - U x >= 0,   x >= 0.
+        x >= 0,  b - Q x - U^T lambda <= 0,  x_j (b - Q x - U^T lambda)_j = 0,
+        lambda >= 0,  U x <= K,  lambda_l (K - U x)_l = 0.
 
-    We try each set of binding stations and keep the one that satisfies all signs.
+    Since Q is positive definite the VE is unique. We try every set P of producing firms
+    and every set S of binding stations, solve the resulting linear equations and keep
+    the solution that satisfies all signs. Firms may produce nothing at the VE.
     Returns (x, lambda).
     """
-    for S in ([], [0], [1], [0, 1]):
-        n = len(S)
-        A = np.block([[Q, Um[S].T], [Um[S], np.zeros((n, n))]]) if n else Q
-        sol = np.linalg.solve(A, np.r_[b, Kv[S]] if n else b)
-        x, lam_S = sol[:J], sol[J:]
-        lam = np.zeros(len(Kv))
-        lam[S] = lam_S
-        if (x >= -1e-9).all() and (lam >= -1e-9).all() and (Um @ x <= Kv + 1e-7).all():
-            return x, lam
-    raise RuntimeError("no VE found with all firms producing")
+    from itertools import combinations
+    nJ, nL = len(bm), len(Kv)
+    Ps = [list(c) for r in range(nJ, 0, -1) for c in combinations(range(nJ), r)]
+    Ss = [list(c) for r in range(nL + 1) for c in combinations(range(nL), r)]
+    for P in Ps:
+        for S in Ss:
+            n = len(S)
+            QP = Qm[np.ix_(P, P)]
+            A = np.block([[QP, Um[np.ix_(S, P)].T], [Um[np.ix_(S, P)], np.zeros((n, n))]]) if n else QP
+            try:
+                sol = np.linalg.solve(A, np.r_[bm[P], Kv[S]] if n else bm[P])
+            except np.linalg.LinAlgError:
+                continue
+            x = np.zeros(nJ)
+            x[P] = sol[:len(P)]
+            lam = np.zeros(nL)
+            lam[S] = sol[len(P):]
+            slack = bm - Qm @ x - Um.T @ lam            # marginal profit net of lambda
+            if ((x >= -1e-9).all() and (lam >= -1e-9).all() and (Um @ x <= Kv + 1e-7).all()
+                    and (slack <= 1e-9).all()):
+                return np.maximum(x, 0), np.maximum(lam, 0)
+    raise RuntimeError("no VE found")
 
 
 # ----------------------------------------------------------------------------

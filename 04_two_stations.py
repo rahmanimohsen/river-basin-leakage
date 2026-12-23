@@ -1,8 +1,10 @@
 """
 04_two_stations.py -- Section 5.2: several binding stations (Proposition 4).
 
-Proposition 4: the penalty at the VE levels selects the VE iff some weight vector
-z in R^|B|, z >= 0 (one weight per binding station), satisfies z^T U_B Q^{-1} > 0.
+Proposition 4 (weights z in R^|B|, one per binding station, R = U_B Q^{-1}):
+  (i)  if some z >= 0 satisfies z^T R > 0, the penalty at the VE levels selects the VE;
+  (ii) the VE is the only overload-free equilibrium near x* iff some z of any sign has z^T R > 0.
+Here we check (i) with K_2 = 80 and confirm selection directly by linear programming.
 
 Reproduces
   * the rows of U Q^{-1}: (59.55, -1.94, 88.72) and (41.42, 4.67, 58.79);
