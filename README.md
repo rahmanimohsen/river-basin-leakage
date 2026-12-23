@@ -23,25 +23,16 @@ where $e_j$ is firm $j$'s emission rate and $\delta_{jl}$ is the decay-and-trans
 Data: Haurie and Krawczyk (1997), Krawczyk and Uryasev (2000).
 
 ## Files
-
 | File | Paper section | What it computes |
-
+|---|---|---|
 | `model.py` | 2 | Data, profits, surplus, emissions, VE solver, taxed-game solver, exact vertex enumeration. Imported by all scripts. |
-
 | `01_equilibrium_set.py` | 2–3 | Nash equilibrium without standards, VE, corners of the GNE set (Proposition 1), ranges of profits, surplus and emissions, **Table 1**. |
-
 | `02_uniform_tax.py` | 4 | Proposition 2: the tax at $\lambda^*$ gives the VE; equivalent output-tax rates (1.867, 0.718, 2.369); after-tax profits. |
-
 | `03_penalty_leakage.py` | 5.1 | Threshold $\bar a=1.463$, leakage of firm 2, overload-free equilibria at $\lambda_1^*$ (Proposition 3), smallest uniform penalty 0.5719, Remark, Rosen weights. |
-
 | `04_two_stations.py` | 5.2 | Proposition 4 with $K_2=80$: rows of $UQ^{-1}$, admissible weights $z$, direct LP check that the VE is the only overload-free equilibrium, GNE ranges. |
-
 | `05_learning.py` | 6 | Additive and multiplicative learning rules, eigenvalues and step limits, **Table 2**. |
-
 | `06_discussion.py` | 7 | Cleaner technology (firm 2's emission rate) and overproduction under the tax and under hard limits. |
-
 | `07_figure.py` | 3 | **Figure 1** (`eqset.pdf`, `eqset.png`), drawn exactly from the polygon corners. |
-
 | `run_all.py` | – | Runs all scripts in order. |
 
 ## How to run
