@@ -23,6 +23,8 @@ where $e_j$ is firm $j$'s emission rate and $\delta_{jl}$ is the decay-and-trans
 
 Data: Haurie and Krawczyk (1997), Krawczyk and Uryasev (2000).
 
+
+
 ## Files
 | File | Paper section | What it computes |
 |---|---|---|
@@ -37,7 +39,6 @@ Data: Haurie and Krawczyk (1997), Krawczyk and Uryasev (2000).
 | `selection.py` | 5 | Exact global test of whether the penalty selects the VE (linear programs over all patterns of binding stations and producing firms), and the conditions of Proposition 4. Used by `08_sensitivity.py`. |
 | `08_sensitivity.py` | 5.3 | Sweep over the standards $(K_1,K_2)$ and **Figure 2** (`sensitivity.pdf`, `sensitivity.png`); random perturbations of the data and **Table 3**; agreement of the exact test with Proposition 4. |
 | `run_all.py` | – | Runs all scripts in order. |
-
 
 
 
