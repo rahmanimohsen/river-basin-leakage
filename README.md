@@ -1,4 +1,4 @@
-Code for "ollution Leakage and Equilibrium Selection in the River Basin Pollution Game"
+Code for "Pollution Leakage and Equilibrium Selection in the River Basin Pollution Game"
 
 ***** The files have been Cleaned up, comment, and organized helping AI (Claude). *****
 ***** This README file is also built helping AI (Claude). *****
