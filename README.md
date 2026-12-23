@@ -1,7 +1,8 @@
 Code for "Pollution Leakage and Equilibrium Selection in the River Basin Pollution Game"
 
-***** The files have been Cleaned up, comment, and organized helping AI (Claude). *****
-***** This README file is also built helping AI (Claude). *****
+* *The files have been Cleaned up, comment, and organized helping AI (Claude).* 
+* *This README file is also built helping AI (Claude).* 
+
 
 > Z. Mashreghi, M. Nasri, M. Rahmani, *Pollution Leakage and Equilibrium Selection under Shared Standards in the River Basin Pollution Game*, manuscript, 2026.
 
